@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Observatoire de l'enneigement — Alti Aigoual (Prat Peyrot)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-brand">
+        <span class="site-brand-dot" aria-hidden="true"></span>
+        OpenData Val-d'Aigoual · Alti Aigoual
+      </a>
+      <nav class="site-menu" aria-label="Navigation principale">
+        <a href="index.html" class="site-menu-link active" aria-current="page">Accueil</a>
+        <a href="scrollytelling.html" class="site-menu-link">Récit (3 actes)</a>
+        <a href="observatoire.html" class="site-menu-link">Observatoire &amp; Carte</a>
+      </nav>
+      <div class="site-nav-actions">
+        <a href="scrollytelling.html?deck=1" class="btn-deck">Mode Diapo ⛶</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-hero">
+      <p class="home-eyebrow">Station Alti Aigoual · Prat Peyrot (1 200 – 1 567 m) · Parc national des Cévennes</p>
+      <h1>Observatoire de l'enneigement sur le massif de l'Aigoual</h1>
+      <p class="home-lead">
+        Un siècle d'observations météorologiques au sommet du Mont Aigoual (<code>30339001</code>), soixante-huit hivers
+        de simulations continues (<code>SIM2</code>), le modèle nivologique Massif 60 Cévennes et l'imagerie satellite
+        Copernicus <code>FSC 20 m</code> — réunis en un outil de lecture rigoureux sur la fenêtre skiable
+        <strong>19 décembre – 31 mars</strong>.
+      </p>
+
+      <div class="home-cta-row">
+        <a href="scrollytelling.html" class="btn-primary">Lire le récit en 3 actes →</a>
+        <a href="scrollytelling.html?deck=1" class="btn-outline">Présentation vidéoprojecteur ⛶</a>
+        <a href="observatoire.html" class="btn-outline">Explorer les séries &amp; la carte</a>
+      </div>
+
+      <div class="home-stats">
+        <div>
+          <div class="home-stat-val">−1,50 → +0,69 °C</div>
+          <div class="home-stat-lbl">Température moyenne hivernale au sommet (1961–90 vs 2017–26)</div>
+        </div>
+        <div>
+          <div class="home-stat-val">24 j → 12 j</div>
+          <div class="home-stat-lbl">Plus longue séquence continue enneigée (SIM2 ≥ 1 cm, 61–90 vs 2020s)</div>
+        </div>
+        <div>
+          <div class="home-stat-val">45 j vs 2 j</div>
+          <div class="home-stat-lbl">Jours ≥ 20 cm en 2025–26 : crêtes 1 500 m contre bas 1 200 m</div>
+        </div>
+        <div>
+          <div class="home-stat-val">1896 – 2026</div>
+          <div class="home-stat-lbl">47 507 jours observés à la station 30339001 · 68 hivers SIM2</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-paths">
+      <p class="home-section-kicker">Trois modes de lecture</p>
+      <div class="path-grid">
+        <a href="scrollytelling.html" class="path-card">
+          <div>
+            <p class="path-num">01 · Récit guidé</p>
+            <h2>Scrollytelling scientifique en 3 actes</h2>
+            <p>
+              Comprendre l'évolution de la neige étape par étape : le basculement thermique autour de 0 °C,
+              le morcellement des vacances scolaires et la fracture entre 1 200 m et 1 500 m.
+            </p>
+          </div>
+          <span class="path-link">Ouvrir le récit →</span>
+        </a>
+
+        <a href="scrollytelling.html?deck=1" class="path-card">
+          <div>
+            <p class="path-num">02 · Vidéoprojecteur</p>
+            <h2>Présentation diapo par diapo plein écran</h2>
+            <p>
+              11 diapositives plein cadre sans défilement, conçues pour une salle ou une réunion publique et
+              pilotables au clavier ou à la télécommande (<code>←</code> <code>→</code> <code>Espace</code> <code>F</code>).
+            </p>
+          </div>
+          <span class="path-link">Lancer la présentation ⛶</span>
+        </a>
+
+        <a href="observatoire.html" class="path-card">
+          <div>
+            <p class="path-num">03 · Données &amp; Carte</p>
+            <h2>Observatoire complet &amp; imagerie satellite</h2>
+            <p>
+              Séries séculaires 1896–2026, diagramme de Hovmöller, normales trentenaires Mann-Kendall,
+              épisodes de redoux et carte interactive Copernicus <code>FSCOG 20 m</code> sur les 33 pistes OSM.
+            </p>
+          </div>
+          <span class="path-link">Explorer l'observatoire →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-sources">
+      <p class="home-section-kicker">Sources Open Data mobilisées (séparation stricte des séries)</p>
+      <div class="sources-strip">
+        <div>
+          <p class="source-col-title">Météo-France · 30339001</p>
+          <p class="source-col-desc">Station du Mont Aigoual (1 567 m), 1896–2026. Ruptures documentées (2019 &amp; 2023).</p>
+        </div>
+        <div>
+          <p class="source-col-title">SIM2 · SAFRAN-ISBA 8 km</p>
+          <p class="source-col-desc">Maille <code>7000/19050</code> à 2,72 km de Prat Peyrot, 68 hivers continus 1958–2026.</p>
+        </div>
+        <div>
+          <p class="source-col-title">Massif 60 · Cévennes</p>
+          <p class="source-col-desc">Modèle nivologique par tranches 1 200 m et 1 500 m (terrain plat, depuis déc. 2022).</p>
+        </div>
+        <div>
+          <p class="source-col-title">Copernicus · OSM · IGN</p>
+          <p class="source-col-desc">CLMS HR-S&amp;I <code>FSC 20 m</code> (<code>FSCOG</code>), 33 pistes OSM et fonds IGN.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    OpenData Val-d'Aigoual · POC Nivologie — Station Alti Aigoual (Prat Peyrot, 30570 Val-d'Aigoual).
+    Toutes les données sont issues de sources publiques ouvertes, sans fusion ni interpolation des lacunes.
+  </footer>
+</body>
+</html>

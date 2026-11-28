@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nom": "Rectangle d’étude",
+        "source": "Tracé manuel",
+        "surface_ha": 3.6666987821114096,
+        "rayon_etude_km": 10
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3.51260215,
+              44.20476427
+            ],
+            [
+              3.51260215,
+              44.20607942
+            ],
+            [
+              3.51574778,
+              44.20607942
+            ],
+            [
+              3.51574778,
+              44.20476427
+            ],
+            [
+              3.51260215,
+              44.20476427
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

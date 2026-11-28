@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenDataVdA — Ressource herbagère (Col de Perjuret)</title>
+  <style>
+    :root { font: 16px/1.65 system-ui, -apple-system, sans-serif; color: #24382c; background: #f3f4ec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 980px; margin: 2.5rem auto; padding: 2.8rem clamp(1.2rem, 5vw, 4rem); background: #fffefa; border: 1px solid #dfe5da; border-radius: 10px; }
+    h1, h2 { font-family: Georgia, serif; color: #1f452d; line-height: 1.22; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 .5rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 700; color: #1e6b47; margin: 0 0 .4rem; }
+    .lead { font-size: 1.06rem; color: #3d5244; max-width: 72ch; margin-top: 0; }
+    .featured { background: #eef5ef; border: 1px solid #c9decb; border-left: 4px solid #1e6b47; border-radius: 0 10px 10px 0; padding: 1.4rem 1.6rem; margin: 2rem 0; }
+    .featured h2 { margin: 0 0 .4rem; font-size: 1.45rem; }
+    .featured p { margin: .4rem 0 1rem; max-width: 72ch; }
+    .btn { display: inline-block; background: #1e6b47; color: #fffefa; text-decoration: none; font-weight: 600; padding: .65rem 1.15rem; border-radius: 6px; margin-right: .6rem; margin-bottom: .4rem; }
+    .btn:hover { background: #175438; }
+    .btn.secondary { background: #fffefa; color: #1e6b47; border: 1px solid #1e6b47; }
+    .btn.secondary:hover { background: #e8f2ec; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .card { background: #faf8f2; border: 1px solid #dfe5da; border-radius: 8px; padding: 1.1rem 1.25rem; }
+    .card h3 { font-family: Georgia, serif; margin: 0 0 .35rem; font-size: 1.08rem; color: #1f452d; }
+    .card p { margin: 0 0 .8rem; font-size: .94rem; color: #4a5c50; }
+    .card a { color: #1d6649; font-weight: 600; text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    footer { border-top: 1px solid #dce3d8; padding-top: 1.1rem; margin-top: 2rem; font-size: .88rem; color: #596b5e; }
+    footer a { color: #1d6649; }
+    @media (max-width: 600px) { main { margin: 0; border-radius: 0; border: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">OpenDataVdA · POC Ressource herbagère</p>
+    <h1>Suivi satellitaire et météo des prairies du col de Perjuret</h1>
+    <p class="lead">Analyses reproductibles croisant LiDAR HD IGN, séries Sentinel-2 L2A (MSAVI2, 2018–2026), RPG 2025 et relevés Météo-France de Gatuzières (station 48069001).</p>
+
+    <section class="featured">
+      <h2>Étude à la une : Prairie 5681459 (23,58 ha · SPH)</h2>
+      <p>Bilan de l’année 2026 en 90 secondes, hypothèse de synthèse (« effet ciseaux printemps précoce / été sec, mais tapis résilient »), infographie dédiée et dossier complet des données (1 936 mailles herbacées retenues sur 2 360).</p>
+      <a class="btn" href="prairie-5681459/">Ouvrir le rapport complet</a>
+      <a class="btn secondary" href="prairie-5681459/resultats/infographie-bilan-2026.png">Voir l’infographie 2026</a>
+    </section>
+
+    <h2>Outils et autres études du pilote</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Sélecteur cartographique</h3>
+        <p>Explorer les prairies RPG 2025 sur orthophoto IGN autour du col de Perjuret et exporter un contour GeoJSON.</p>
+        <a href="zone-etude.html">Ouvrir le sélecteur →</a>
+      </article>
+      <article class="card">
+        <h3>Étude du rectangle (3,67 ha)</h3>
+        <p>Rapport d’analyse sur le rectangle initial près de Fraissinet-de-Fourques (245 mailles retenues).</p>
+        <a href="etude-zone/rapport.html">Consulter le rapport →</a>
+      </article>
+      <article class="card">
+        <h3>Étude zone 2 (2,44 ha)</h3>
+        <p>Deuxième emprise de contrôle sur le secteur du col de Perjuret.</p>
+        <a href="etude-zone-2/rapport.html">Consulter le rapport →</a>
+      </article>
+      <article class="card">
+        <h3>Synthèse pilote Gatuzières</h3>
+        <p>Rapport grand public et dossier scientifique du pilote méthodologique initial.</p>
+        <a href="rapport.html">Rapport synthèse →</a> · <a href="rapport-scientifique.html">Version scientifique →</a>
+      </article>
+    </div>
+
+    <footer>
+      Dépôt source : <a href="https://github.com/acastanet/opendataval">github.com/acastanet/opendataval</a> ·
+      Données publiques IGN (LiDAR HD, RPG 2025, orthophoto), Copernicus Sentinel-2 (Earth Search) et Météo-France.
+    <p>Voir aussi : <a href=esperou/>Observatoire de l’enneigement — Alti Aigoual / Espérou</a></p></footer>
+  </main>
+</body>
+</html>

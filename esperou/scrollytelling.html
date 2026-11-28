@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Récit en 3 actes — Alti Aigoual (Prat Peyrot)</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="scrollytelling.css">
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="scroll-progress"></div>
+  </div>
+
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="site-brand">
+        <span class="site-brand-dot" aria-hidden="true"></span>
+        OpenData Val-d'Aigoual · Alti Aigoual
+      </a>
+      <nav class="site-menu" aria-label="Navigation principale">
+        <a href="index.html" class="site-menu-link">Accueil</a>
+        <a href="scrollytelling.html" class="site-menu-link active" aria-current="page">Récit (3 actes)</a>
+        <a href="observatoire.html" class="site-menu-link">Observatoire &amp; Carte</a>
+      </nav>
+      <div class="site-nav-actions">
+        <button type="button" id="btn-start-deck" class="btn-deck" title="Lancer la présentation diapo par diapo (raccourci P)">
+          Mode Diapo ⛶
+        </button>
+      </div>
+    </div>
+    <div class="act-subnav">
+      <div class="act-subnav-inner">
+        <span class="act-subnav-label">Parcours :</span>
+        <nav class="act-pills" aria-label="Navigation par acte">
+          <a href="#acte-1" class="act-pill active" data-nav="acte-1">Acte I · Seuil 0 °C</a>
+          <a href="#acte-2" class="act-pill" data-nav="acte-2">Acte II · Continuité</a>
+          <a href="#acte-3" class="act-pill" data-nav="acte-3">Acte III · 1 200 / 1 500 m</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div id="load-error" class="alert-err" hidden></div>
+
+  <main>
+    <!-- OUVERTURE -->
+    <section class="hero">
+      <p class="hero-eyebrow">Station Alti Aigoual (Prat Peyrot · 1 200 – 1 567 m) · 1958–2026</p>
+      <h1>Une montagne qui reçoit toujours l'eau, mais qui perd le froid</h1>
+      <p class="hero-lead">
+        À partir des observations séculaires de la station Météo-France du Mont Aigoual (<code>30339001</code>),
+        des réanalyses continues <code>SIM2</code> (1958–2026), du modèle nivologique Massif 60 Cévennes et de
+        l'imagerie satellite Copernicus <code>FSC 20 m</code>, ce récit en trois actes montre comment le
+        franchissement du seuil de 0 °C redessine la présence de la neige sur la fenêtre skiable
+        (<strong>19 décembre – 31 mars</strong>).
+      </p>
+      <div class="hero-metrics" id="hero-metrics">
+        <div>
+          <div class="hero-metric-val" id="m-tm">−1,50 → +0,69 °C</div>
+          <div class="hero-metric-lbl">Température moyenne hivernale au sommet (1961–90 vs 2017–26)</div>
+        </div>
+        <div>
+          <div class="hero-metric-val" id="m-streak">24 j → 12 j</div>
+          <div class="hero-metric-lbl">Plus longue séquence continue enneigée (SIM2 ≥ 1 cm, 61–90 vs 2020s)</div>
+        </div>
+        <div>
+          <div class="hero-metric-val" id="m-alt">45 j vs 2 j</div>
+          <div class="hero-metric-lbl">Jours skiables ≥ 20 cm en 2025–26 : crêtes 1 500 m vs bas 1 200 m</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTE I -->
+    <section id="acte-1" class="act-section">
+      <div class="act-header">
+        <p class="act-num">Acte I · 1959 – 2026</p>
+        <h2>Le basculement thermique : quand le sommet franchit 0 °C</h2>
+        <p>
+          Sur les 68 hivers de la série continue, la température moyenne hivernale au sommet (1 567 m) et
+          le nombre de jours enneigés simulés évoluent en miroir autour d'un seuil physique unique : le point de congélation.
+        </p>
+      </div>
+
+      <div class="scrolly-grid">
+        <div class="scrolly-steps">
+          <article class="step-card is-active" data-act="1" data-step="1">
+            <p class="step-kicker">I.1 · Normale 1961–1990</p>
+            <h3>Un hiver installé sous zéro</h3>
+            <p>
+              Durant trois décennies de référence, la température moyenne sur les 103 jours d'ouverture
+              s'établit à <span class="step-stat">−1,50 °C</span> au sommet. Seuls 3 hivers sur 30 dépassent 0 °C.
+            </p>
+            <p>
+              Dans ces conditions, <span class="step-stat">55 %</span> des jours de précipitations tombent par gel
+              (<code>TM ≤ 0 °C</code>) et la maille <code>SIM2</code> enregistre en moyenne
+              <span class="step-stat">40,5 jours</span> enneigés (≥ 1 cm).
+            </p>
+          </article>
+
+          <article class="step-card" data-act="1" data-step="2">
+            <p class="step-kicker">I.2 · Tendance 1959–2026</p>
+            <h3>+0,32 °C par décennie : la pluie grignote la neige</h3>
+            <p>
+              Le réchauffement hivernal mesuré à la station <code>30339001</code> est hautement significatif
+              (<span class="step-stat">+0,32 °C/déc.</span>, Mann-Kendall <code>p = 0,0001</code>), faisant perdre
+              <span class="step-stat">−3,7 jours de gel</span> par décennie.
+            </p>
+            <p>
+              Parallèlement, les chutes observées (<code>NEIG</code>, pré-automatisation 1959–2023) reculent de
+              <span class="step-stat">−4,3 j/déc.</span> (<code>p = 0,0002</code>) et la part des précipitations
+              tombant par gel glisse sous la barre des 40 %.
+            </p>
+          </article>
+
+          <article class="step-card" data-act="1" data-step="3">
+            <p class="step-kicker">I.3 · Dernière décennie 2017–2026</p>
+            <h3>8 hivers sur 10 au-dessus de zéro</h3>
+            <p>
+              Sur les dix derniers hivers, la moyenne hivernale atteint <span class="step-stat warm">+0,69 °C</span>
+              au sommet même de la station. Les cinq derniers hivers consécutifs (2021–2022 à 2025–2026) sont tous
+              positifs, avec un record à <span class="step-stat warm">+1,96 °C</span> en 2023–2024.
+            </p>
+            <p>
+              Les épisodes humides cévenols tombent désormais majoritairement sous forme de pluie,
+              lessivant le manteau dès son dépôt.
+            </p>
+          </article>
+        </div>
+
+        <div class="scrolly-stage">
+          <div class="stage-top">
+            <span class="stage-title">Double frise (1959–2026) · Température au sommet (haut) &amp; Jours enneigés SIM2 (bas)</span>
+            <span class="stage-readout" id="readout-1">Survolez un hiver pour inspecter</span>
+          </div>
+          <div class="stage-viz" id="viz-act-1"></div>
+          <div class="stage-caption">
+            <div class="legend-row">
+              <span class="legend-chip"><span class="swatch" style="background:#2b7cc3"></span>TM &lt; 0 °C (Station 1 567 m)</span>
+              <span class="legend-chip"><span class="swatch" style="background:#9c4b27"></span>TM &gt; 0 °C</span>
+              <span class="legend-chip"><span class="swatch" style="background:#8ec1e6"></span>SIM2 ≥ 1 cm</span>
+              <span class="legend-chip"><span class="swatch" style="background:#16487a"></span>SIM2 ≥ 5 cm</span>
+            </div>
+            <span>Sources strictement séparées · 19 déc. – 31 mars</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTE II -->
+    <section id="acte-2" class="act-section">
+      <div class="act-header">
+        <p class="act-num">Acte II · Calendrier des 103 jours d'ouverture</p>
+        <h2>De l'hiver continu à l'hiver en pointillés</h2>
+        <p>
+          Au-delà du nombre total de jours blancs, c'est la tenue dans le temps du manteau neigeux qui conditionne
+          l'exploitation d'une station de ski et la fiabilité des périodes de vacances scolaires.
+        </p>
+      </div>
+
+      <div class="scrolly-grid">
+        <div class="scrolly-steps">
+          <article class="step-card is-active" data-act="2" data-step="1">
+            <p class="step-kicker">II.1 · Empreinte quotidienne</p>
+            <h3>Des blocs compacts aux coups de blanc isolés</h3>
+            <p>
+              En lisant les 103 jours quotidiens de la fenêtre commerciale comme un code-barres (<code>SIM2</code>),
+              le contraste est immédiat : les saisons des années 1970–1980 formaient des blocs continus de plusieurs semaines.
+            </p>
+            <p>
+              Dans les années 2020, le manteau apparaît morcelé en courts épisodes de quelques jours, séparés par de
+              longues plages sans neige.
+            </p>
+          </article>
+
+          <article class="step-card" data-act="2" data-step="2">
+            <p class="step-kicker">II.2 · Fenêtres économiques</p>
+            <h3>Noël et Février de plus en plus aléatoires</h3>
+            <p>
+              La fréquence de présence de neige durant les vacances de <strong>Noël</strong> (20 déc. – 4 janv.)
+              passe de <span class="step-stat">40 %</span> (1961–1990) à <span class="step-stat warm">16 %</span>
+              sur les années 2020.
+            </p>
+            <p>
+              Le décrochage est encore plus net sur les vacances de <strong>Février</strong> (7 – 28 fév.),
+              historiquement cœur de saison : de <span class="step-stat">44 %</span> (et jusqu'à 50 % dans les années 2010)
+              à <span class="step-stat warm">12 %</span> depuis 2020.
+            </p>
+          </article>
+
+          <article class="step-card" data-act="2" data-step="3">
+            <p class="step-kicker">II.3 · Persistance du manteau</p>
+            <h3>La séquence continue divisée par deux</h3>
+            <p>
+              La durée moyenne du <strong>plus long épisode enneigé sans interruption</strong> (≥ 1 cm) recule de
+              <span class="step-stat">24,0 jours</span> (1961–1990) à <span class="step-stat">19,6 jours</span> (1991–2020),
+              puis <span class="step-stat warm">12,0 jours</span> dans les années 2020.
+            </p>
+            <p>
+              À titre de contrôle sur les relevés manuels historiques au sommet (<code>NEIGETOTX ≥ 20 cm</code>, avant leur
+              arrêt en mars 2019), la moyenne est passée d'environ <span class="step-stat">~100 j/hiver</span>
+              (années 1960–70) à <span class="step-stat">~37–45 j/hiver</span> (années 1990–2010).
+            </p>
+          </article>
+        </div>
+
+        <div class="scrolly-stage">
+          <div class="stage-top">
+            <span class="stage-title" id="title-2">Code-barres quotidien (19 déc. → 31 mars) · 5 hivers jalons</span>
+            <div class="stage-controls">
+              <label for="decade-select" style="font-size:0.75rem;color:var(--ink-muted)">Comparer :</label>
+              <select id="decade-select" class="mini-select" aria-label="Sélectionner la vue de comparaison">
+                <option value="jalons">5 hivers jalons (1971–2026)</option>
+                <option value="2020s">Tous les hivers 2020–2026</option>
+                <option value="1970s">Hivers 1970–1979</option>
+                <option value="1980s">Hivers 1980–1989</option>
+              </select>
+            </div>
+          </div>
+          <div class="stage-viz" id="viz-act-2"></div>
+          <div class="stage-caption">
+            <div class="legend-row">
+              <span class="legend-chip"><span class="swatch" style="background:#edf5fc;border:1px solid #cbd5e1"></span>0 cm</span>
+              <span class="legend-chip"><span class="swatch" style="background:#8ec1e6"></span>1 – 4 cm</span>
+              <span class="legend-chip"><span class="swatch" style="background:#16487a"></span>≥ 5 cm</span>
+              <span class="legend-chip"><span class="swatch-line" style="border-top:2px dashed #1d639e"></span>Vacances Noël / Février</span>
+            </div>
+            <span id="readout-2">Matrice quotidienne SIM2 8 km</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTE III -->
+    <section id="acte-3" class="act-section">
+      <div class="act-header">
+        <p class="act-num">Acte III · Hiver 2025 – 2026 · Relief 1 200 – 1 567 m</p>
+        <h2>300 mètres qui changent tout : la fracture altitudinale</h2>
+        <p>
+          Le modèle nivologique Météo-France par tranche d'altitude (Massif 60 Cévennes) et l'imagerie Copernicus
+          <code>FSC 20 m</code> sur les 33 pistes OSM révèlent un domaine coupé en deux par la limite pluie-neige.
+        </p>
+      </div>
+
+      <div class="scrolly-grid">
+        <div class="scrolly-steps">
+          <article class="step-card is-active" data-act="3" data-step="1">
+            <p class="step-kicker">III.1 · Le paradoxe cévenol</p>
+            <h3>1 241 mm d'eau, mais un manteau en dents de scie</h3>
+            <p>
+              L'hiver 2025–2026 a cumulé <span class="step-stat">1 241 mm</span> de précipitations entre le 19 décembre
+              et le 31 mars — le <strong>3<sup>e</sup> hiver le plus arrosé en 68 ans</strong> (centile 97).
+            </p>
+            <p>
+              Six épisodes neigeux nourrissent pourtant la crête (+38 cm le 23 déc., +35 cm fin janv., pic à
+              <span class="step-stat">49 cm</span> le 5 février à 1 500 m).
+            </p>
+          </article>
+
+          <article class="step-card" data-act="3" data-step="2">
+            <p class="step-kicker">III.2 · Le ciseau des 300 mètres</p>
+            <h3>49 cm sur les crêtes, 0 cm au pied des téléskis</h3>
+            <p>
+              À température moyenne de <span class="step-stat warm">+0,27 °C</span> au sommet, l'isotherme 0 °C coupe
+              le domaine en plein milieu de ses 367 m de dénivelé.
+            </p>
+            <p>
+              Sur toute la saison commerciale, on compte <span class="step-stat">45 jours ≥ 20 cm</span> à 1 500 m
+              contre seulement <span class="step-stat warm">2 jours ≥ 20 cm</span> à 1 200 m. Du 5 au 18 février,
+              le haut conserve 22 à 49 cm pendant que le bas reste entièrement au vert (<code>0 cm</code>).
+            </p>
+          </article>
+
+          <article class="step-card" data-act="3" data-step="3">
+            <p class="step-kicker">III.3 · Redoux &amp; contrôle satellite</p>
+            <h3>Sept lessivages et un mois de mars sans neige</h3>
+            <p>
+              Sept épisodes de redoux pluvieux entament le stock (dont <span class="step-stat warm">−23 cm</span> en
+              48 h dès le 6–7 déc.), jusqu'au pic à <span class="step-stat warm">+12,4 °C</span> le 24 février qui
+              efface définitivement le manteau dès le 28 février.
+            </p>
+            <p>
+              Les acquisitions satellites Copernicus <code>FSCOG 20 m</code> sur les corridors de pistes OSM confirment
+              la chronologie : <span class="step-stat">32,1 %</span> de neige au sol le 29 déc.,
+              <span class="step-stat">5,6 %</span> le 19 mars, <span class="step-stat">1,1 %</span> le 29 mars et
+              <code>0 %</code> en avril.
+            </p>
+          </article>
+        </div>
+
+        <div class="scrolly-stage">
+          <div class="stage-top">
+            <span class="stage-title">Coupe du domaine (1 200 – 1 567 m) &amp; profil quotidien 2025–2026</span>
+            <span class="stage-readout" id="readout-3">Survolez la chronologie 2025–2026</span>
+          </div>
+          <div class="stage-viz" id="viz-act-3"></div>
+          <div class="stage-caption">
+            <div class="legend-row">
+              <span class="legend-chip"><span class="swatch" style="background:#16487a"></span>Crêtes 1 500 m (Massif 60)</span>
+              <span class="legend-chip"><span class="swatch" style="background:#7ca7cc"></span>Bas pistes 1 200 m</span>
+              <span class="legend-chip"><span class="swatch-line" style="border-top:2px dashed #1d639e"></span>Seuil skiable 20 cm</span>
+              <span class="legend-chip"><span class="swatch" style="background:#081b33;border-radius:50%"></span>Satellite pistes FSCOG (%)</span>
+            </div>
+            <span>Modèle Cévennes Massif 60 · CDSE HR-S&amp;I 20 m</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÉTHODOLOGIE -->
+    <section class="methodology">
+      <h2>Transparence des sources &amp; limites méthodologiques</h2>
+      <div class="method-grid">
+        <div class="method-item">
+          <h3>Séparation stricte des séries</h3>
+          <p>
+            Les observations de la station <code>30339001</code> (Mont Aigoual, 1 567 m), les simulations
+            <code>SIM2</code> (maille 8 × 8 km <code>7000/19050</code> à 2,72 km de Prat Peyrot, 1958–2026) et le
+            modèle nivologique Massif 60 Cévennes (disponible depuis déc. 2022) ne sont jamais fusionnés sur une même courbe.
+          </p>
+        </div>
+        <div class="method-item">
+          <h3>Ruptures instrumentales (2019 &amp; 2023)</h3>
+          <p>
+            Les mesures manuelles de hauteur de neige au sol (<code>NEIGETOTX</code>, <code>HNEIGEF</code>) se sont
+            arrêtées le 7 mars 2019. L'automatisation complète de la station le 31 décembre 2023 a basculé
+            <code>NEIG</code> sur capteur temps présent (code qualité <code>9</code>) : les tendances <code>NEIG</code>
+            sont donc bornées à 2023.
+          </p>
+        </div>
+        <div class="method-item">
+          <h3>Échelle spatiale &amp; neige de culture</h3>
+          <p>
+            La maille <code>SIM2</code> (8 km) a une altitude moyenne inférieure au sommet, ce qui explique des hauteurs
+            simulées plus basses qu'à 1 567 m mais conserve une série homogène sur 68 hivers. Les modèles représentent
+            un terrain plat sans congères ni neige de culture.
+          </p>
+        </div>
+        <div class="method-item">
+          <h3>Couvert forestier &amp; brouillard</h3>
+          <p>
+            La forêt domaniale de l'Aigoual et ~240 jours/an de brouillard limitent l'optique Sentinel-2. Le produit
+            Copernicus <code>CLMS HR-S&amp;I FSC 20 m</code> corrige la canopée (<code>FSCOG</code>) et les statistiques
+            isolent les corridors de 33 pistes OSM (buffer 30 m).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- OVERLAY MODE DIAPO PLEIN ÉCRAN (VIDÉOPROJECTEUR) -->
+  <div id="deck-overlay" class="deck-overlay" hidden role="dialog" aria-modal="true" aria-label="Présentation diapo par diapo">
+    <div class="deck-progress-track" aria-hidden="true">
+      <div class="deck-progress-fill" id="deck-progress-fill"></div>
+    </div>
+
+    <header class="deck-header">
+      <div class="deck-brand">OpenData Val-d'Aigoual · Alti Aigoual (Prat Peyrot)</div>
+      <div class="deck-meta">
+        <span class="deck-kicker-pill" id="deck-kicker">OUVERTURE</span>
+        <span class="deck-counter" id="deck-counter">01 / 11</span>
+      </div>
+    </header>
+
+    <section class="deck-stage" id="deck-stage"></section>
+
+    <footer class="deck-footer">
+      <div class="deck-dots" id="deck-dots" aria-label="Navigation directe par diapositive"></div>
+      <div class="deck-controls">
+        <span class="deck-hint">← → / Espace · F plein écran · Échap quitter</span>
+        <button type="button" id="deck-prev" class="deck-btn" aria-label="Diapositive précédente">←</button>
+        <button type="button" id="deck-next" class="deck-btn deck-btn-primary" aria-label="Diapositive suivante">Suivante →</button>
+        <button type="button" id="deck-fs" class="deck-btn" title="Plein écran (F)">⛶</button>
+        <button type="button" id="deck-exit" class="deck-btn" title="Quitter le mode diapo (Échap)">Quitter</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="scrollytelling.js"></script>
+</body>
+</html>

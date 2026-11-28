@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choisir une zone d’étude de l’herbe à moins de 10 km du col de Perjuret.">
+  <title>Choisir une zone · Col de Perjuret</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="zone-etude.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script defer src="zone-etude.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <p>Gatuzières · Causse Méjan</p>
+      <nav aria-label="Rapports">
+        <a href="rapport.html">Synthèse pour l’éleveur</a>
+        <a href="rapport-scientifique.html">Rapport scientifique</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="titre" class="tool">
+      <div class="heading">
+        <h1 id="titre">Choisir une zone d’étude</h1>
+        <p>Dans un rayon de 10 km autour du col de Perjuret.</p>
+      </div>
+      <div class="workspace">
+        <div class="map-card">
+          <div class="map-bar">
+            <fieldset class="switch" aria-label="Fond de carte">
+              <label><input type="radio" name="fond" value="plan" checked disabled><span>Carte IGN</span></label>
+              <label><input type="radio" name="fond" value="photo" disabled><span>Vue aérienne</span></label>
+            </fieldset>
+            <button id="vue-rayon" type="button" class="quiet" disabled>Vue 10 km</button>
+          </div>
+          <div id="map" aria-label="Carte du col de Perjuret et de ses prairies"></div>
+          <div class="map-caption">
+            <span><span class="key radius" aria-hidden="true"></span> Rayon de recherche</span>
+            <span><span class="key pasture" aria-hidden="true"></span> Prairies permanentes déclarées en 2025</span>
+          </div>
+        </div>
+        <aside class="sidebar" aria-label="Outils de sélection">
+          <fieldset class="modes">
+            <legend>Comment choisir</legend>
+            <label><input type="radio" name="mode" value="prairie" checked disabled> Cliquer sur une prairie</label>
+            <label><input type="radio" name="mode" value="rectangle" disabled> Tracer un rectangle</label>
+          </fieldset>
+          <p id="consigne" class="muted">Choisis une prairie sur la carte, ou retrouve la prairie déjà étudiée.</p>
+          <button id="prairie-essai" type="button" class="quiet pilot" disabled>Voir la prairie d’essai</button>
+          <p id="message-carte" class="map-status" role="status">Chargement de la carte…</p>
+          <section class="selection" aria-labelledby="selection-titre" hidden>
+            <div class="selection-heading">
+              <h2 id="selection-titre">Zone choisie</h2>
+              <button id="effacer" type="button" class="quiet">Effacer</button>
+            </div>
+            <p id="nom-zone" class="zone-name"></p>
+            <p id="detail-zone" class="muted"></p>
+            <p id="couverture-zone" class="catalogue" aria-live="polite"></p>
+            <p id="etat-etude" class="muted"></p>
+            <a id="voir-etude" href="#saison" hidden>Voir les résultats de la prairie d’essai</a>
+            <button id="export" type="button" class="primary">Télécharger le contour (GeoJSON)</button>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="season" id="saison" aria-labelledby="saison-titre">
+      <div class="heading">
+        <p class="eyebrow">Prairie d’essai de Gatuzières</p>
+        <h2 id="saison-titre">L’herbe et la météo en 2026</h2>
+        <p>Le graphique rassemble les observations de la prairie de 1,28 ha et les relevés de la station de Gatuzières, avec les années 2018–2025 comme repère.</p>
+      </div>
+      <div class="season-layout">
+        <figure>
+          <img src="resultats/meteo-vegetation-gatuzieres-2026.png" width="1600" height="1120"
+               alt="Le signal de végétation passe sous son repère à la mi-mai. En juillet, la pluie mesurée est très faible et la température dépasse son repère. Les pluies reviennent en octobre.">
+          <figcaption>Chaque point vert résume une partie du mois. Les deux courbes météo montrent la pluie tombée et la température moyenne sur les 30 derniers jours. Les pointillés donnent le repère 2018–2025.</figcaption>
+        </figure>
+        <div class="observations">
+          <h3>Ce que montrent les relevés</h3>
+          <p><strong>Mi-mai.</strong> Le signal de végétation passe sous le repère. Sur les 30 jours précédents, la station a mesuré environ 87 mm de pluie, contre 102 mm habituellement aux mêmes dates.</p>
+          <p><strong>Juillet.</strong> La station enregistre 2,4 mm de pluie, contre environ 40 mm habituellement. La température moyenne atteint 22,8 °C, contre 19,4 °C.</p>
+          <p><strong>Octobre.</strong> La pluie remonte à 167 mm, contre 101 mm habituellement. L’image de fin octobre montre aussi une prairie plus verte qu’au même moment des années précédentes.</p>
+          <p class="muted">Le temps chaud et sec de juillet a pu contribuer à la baisse. Les dates de pâturage et de fauche aideraient à comprendre quelle part revient à la météo.</p>
+        </div>
+      </div>
+      <ul class="data-links">
+        <li><a href="resultats/meteo-gatuzieres-2026-mois.csv">Relevés comparés par mois (CSV)</a></li>
+        <li><a href="resultats/meteo-gatuzieres-2026-30-jours.csv">Relevés comparés sur 30 jours (CSV)</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/diffusion/wmts/">Fonds et prairies IGN</a>
+    <a href="https://github.com/Element84/earth-search">Catalogue Sentinel‑2</a>
+    <a href="https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes/">Météo-France</a>
+  </footer>
+</body>
+</html>
