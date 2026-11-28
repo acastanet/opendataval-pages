@@ -51,12 +51,19 @@ La station Météo-France de Gatuzières (`48069001`, 965 m) est située à **1,
 - **Estimations** : délimitation de l’ouverture herbacée par LiDAR HD 2021 (seuil de 50 cm sur plus de 15 % des sous-cellules de 1 m) et agrégation décadaire équipondérée sur 2018–2025 (minimum 4 années). Ce filtre peut conserver des affleurements minéraux ou ligneux bas (≤ 50 cm) et exclure des ressources ligneuses consommables présentes dans une parcelle `SPH`.
 - **Hypothèses** : le dessèchement estival observé coïncide étroitement avec la sécheresse météorologique de juillet-août, mais l’effet propre du chargement pastoral ou d’une éventuelle fauche ne peut être isolé sans calendrier d’exploitation ni mesures de biomasse au sol.
 
+## Démixage SWIR (Vert / Eau foliaire / Paillasson sec) et ModVege-Karst v2 × SIM2
+
+- **Observations multi-bandes SWIR (2018–2026)** : l’extraction Sentinel-2 (`src/swir_biophysique.py`) complète `MSAVI2` par `NDRE` (Red-Edge `B8A`/`B05`), `NDMI` (eau foliaire `B8A`/`B11`) et `SATVI` (biomasse totale verte + paillasson sec `B04`/`B11`/`B12`), avec références décadaires 2018–2025 (`22/24` décades). En août–septembre 2026, `NDMI` chute autour de `−0,19` tandis que `SATVI` se maintient autour de `0,22` (paillasson sec sur pied). [Figure SWIR](resultats/swir-vert-eau-paillasson-2026.png) · [Référence NDMI](resultats/reference-ndmi-2018-2025.csv) · [Référence SATVI](resultats/reference-satvi-2018-2025.csv)
+- **Modélisation `ModVege-Karst v2 × SIM2` et assimilation EnKF ($N = 50$)** : le modèle journalier à 2 compartiments (`GV` vert + `DV` sec sur pied, `src/modvege_karst.py`) forcé par `SIM2` (maille `6920-19130`) intègre un regain automnal explicite (`SWI > 0,4` après dormance). En aveugle sur 2026, le gain RMSE atteint **+69,2 %** (`0,0297` vs `0,0964`, `r = 0,961`) avec reprise fin octobre restituée (`0,262` prédit vs `0,277` observé). Avec assimilation EnKF évaluée *one-step-ahead*, le modèle bat la médiane historique en moyenne LOYO 2018–2025 (`0,0501` vs `0,0553`, **+9,3 %**) et sur 2026 (`0,0287`, **+70,2 %**). [Figure ModVege-Karst](resultats/modvege-karst-sim2-2026.png) · [Résumé JSON](resultats/modvege-karst-summary.json) · [Validation LOYO](resultats/modvege-karst-loyo-2018-2025.csv)
+
 ## Reproduction
 
 Depuis `poc/ressource-herbagere` :
 
 ```powershell
 python src/etudier_rectangle.py --zone etude-prairie-5681459/zone-etude.geojson --dossier etude-prairie-5681459
+python src/swir_biophysique.py --dossier etude-prairie-5681459
+python src/modvege_karst.py --dossier etude-prairie-5681459
 ```
 
 Ajouter `--recalculer` pour régénérer intégralement les séries Sentinel-2 2018–2026.

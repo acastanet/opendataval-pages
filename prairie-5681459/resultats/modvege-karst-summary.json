@@ -1,0 +1,33 @@
+{
+  "modele": "ModVege-Karst v2 (SIM2 + regain automnal + EnKF N=50)",
+  "n_membres_enkf": 50,
+  "n_dates_2026": 41,
+  "rmse_2026_baseline_mediane": 0.0964,
+  "rmse_2026_aveugle": 0.0297,
+  "gain_rmse_2026_aveugle_pct": 69.2,
+  "rmse_2026_enkf_1step": 0.0287,
+  "gain_rmse_2026_enkf_pct": 70.2,
+  "r_2026_baseline": 0.687,
+  "r_2026_aveugle": 0.961,
+  "r_2026_enkf_1step": 0.961,
+  "loyo_rmse_moyen_baseline": 0.0553,
+  "loyo_rmse_moyen_aveugle": 0.0651,
+  "loyo_rmse_moyen_enkf_1step": 0.0501,
+  "loyo_gain_enkf_moyen_pct": 9.3,
+  "loyo_r_moyen_aveugle": 0.754,
+  "loyo_r_moyen_enkf_1step": 0.818,
+  "reprise_octobre_date": "2026-10-28",
+  "reprise_octobre_obs": 0.2771,
+  "reprise_octobre_aveugle": 0.2618,
+  "reprise_octobre_enkf_prior": 0.2791,
+  "r_satvi_biomasse_totale_2026": -0.008,
+  "parametres_calibres_2018_2025": {
+    "r_max": 0.14935,
+    "swi_crit": 0.75,
+    "sen_base": 0.00671,
+    "sen_heat": 0.03991,
+    "r_autumn": 0.12,
+    "a_scale": 0.30504,
+    "b_off": 0.12
+  }
+}
